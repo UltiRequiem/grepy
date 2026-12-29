@@ -14,9 +14,9 @@ include = ["LICENSE"]
 python = ">=3.9"
 
 [tool.poetry.group.dev.dependencies]
-black = "*"
-pytest = "*"
-pylint = "*"
+black = { version = ">=26.10.1", python = ">=3.10" }
+pytest = { version = ">=9.0.3", python = ">=3.10" }
+pylint = { version = ">=4.0.9", python = ">=3.10" }
 
 [tool.poetry.scripts]
 grepy = 'grepy:main'
