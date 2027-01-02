@@ -1,4 +1,4 @@
-from grepy import __package_name__, __url__, __version__, __author_email__
+from grepy import __author_email__, __package_name__, __url__, __version__
 
 
 def test_version():

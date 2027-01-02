@@ -1,26 +1,39 @@
-[tool.poetry]
-name = "grepy"
-version = "0.2.0"
-description = "A Grep clone"
-authors = ["Eliaz Bobadilla <eliaz.bobadilladev@gmail.com>"]
-license = "MIT"
-readme = "README.md"
-homepage = "https://github.com/UltiRequiem/grep"
-repository = "https://github.com/UltiRequiem/grep"
-keywords = ["commands", "utilities", "cli","grep"]
-include = ["LICENSE"]
-
-[tool.poetry.dependencies]
-python = ">=3.9"
-
-[tool.poetry.group.dev.dependencies]
-black = { version = ">=26.10.1", python = ">=3.10" }
-pytest = { version = ">=9.0.3", python = ">=3.10" }
-pylint = { version = ">=4.0.9", python = ">=3.10" }
-
-[tool.poetry.scripts]
-grepy = 'grepy:main'
-
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grepy"
+version = "0.2.1"
+description = "A small grep clone written in Python."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Eliaz Bobadilla", email = "eliaz.bobadilladev@gmail.com" }]
+requires-python = ">=3.10,<4.0"
+keywords = ["commands", "utilities", "cli","grep"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/UltiRequiem/grepy"
+Repository = "https://github.com/UltiRequiem/grepy"
+Issues = "https://github.com/UltiRequiem/grepy/issues"
+
+[project.scripts]
+grepy = "grepy:main"
+
+[dependency-groups]
+dev = ["ruff>=0.17.8", "pytest>=9.0.3"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["grepy"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
